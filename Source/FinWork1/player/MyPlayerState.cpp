@@ -1,10 +1,11 @@
 #include "MyPlayerState.h"
 #include "Carriage.h"
+#include "MyPlayerController.h"
 
 void AMyPlayerState::DecrementBallsCount()
 {
 	ballsCount--;
-	APlayerController* controller = GetOwner<APlayerController>();
+	AMyPlayerController* controller = GetOwner<AMyPlayerController>();
 	if (controller)
 	{
 		ACarriage* playerCarriage = Cast<ACarriage>(controller->GetPawn());
@@ -15,7 +16,8 @@ void AMyPlayerState::DecrementBallsCount()
 			}
 			else
 			{
-				//game over
+				if (lifes == 0 && ballsCount == 0)
+					controller->LevelCompleted(false);
 			}
 	}
 		

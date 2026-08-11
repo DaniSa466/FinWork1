@@ -27,3 +27,8 @@ void UBonusComponent::SpawnBonus()
 	if (GetWorld())
 		GetWorld()->SpawnActor<ABonusActor>(bonuses[bonusIndex], spawnLocation, spawnRotation, spawnParams);
 }
+
+void UBonusComponent::SetBonuses(TArray<TSubclassOf<ABonusActor>> newBonuses)
+{
+	bonuses = newBonuses;
+}

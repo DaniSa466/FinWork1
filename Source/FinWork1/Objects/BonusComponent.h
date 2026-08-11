@@ -22,11 +22,12 @@ private:
 
 protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Settings")
-	int32 chance = 100;
+	int32 chance = 15;
 	UPROPERTY(EditAnywhere, Category = "Settings")
 	TArray<TSubclassOf<ABonusActor>> bonuses;
 
 public :
 	bool GetBonusIsAvailable();
 	void SpawnBonus();
+	void SetBonuses(TArray<TSubclassOf<ABonusActor>> newBonuses);
 };

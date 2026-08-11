@@ -8,6 +8,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "BonusComponent.h"
 #include "FinWork1/FinWork1GameModeBase.h"
+#include "FinWork1/Objects/Bonus/BonusActor.h"
 
 // Sets default values
 ADestructionBlock::ADestructionBlock()
@@ -27,18 +28,10 @@ ADestructionBlock::ADestructionBlock()
 	mesh->OnComponentHit.AddDynamic(this, &ADestructionBlock::OnHit);
 }
 
-void ADestructionBlock::SetMaterialByHits()
-{
-	if (materials.IsValidIndex(hitsCount))
-		mesh->SetMaterial(0, materials[hitsCount]);
-}
-
 // Called when the game starts or when spawned
 void ADestructionBlock::BeginPlay()
 {
 	Super::BeginPlay();
-	
-	SetMaterialByHits();
 }
 
 void ADestructionBlock::OnHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, 
@@ -49,7 +42,11 @@ void ADestructionBlock::OnHit(UPrimitiveComponent* HitComponent, AActor* OtherAc
 		return;
 
 	hitsCount++;
-	lifes--;
+
+	if (ball->GetIsFireball())
+		lifes = 0;
+	else
+		lifes--;
 
 	SetMaterialByHits();
 
@@ -82,3 +79,19 @@ void ADestructionBlock::SetLifes(int32 lifesToSet)
 	lifes = lifesToSet;
 }
 
+void ADestructionBlock::SetMaterials(TArray<UMaterial*> newMaterials)
+{
+	materials = newMaterials;
+}
+
+void ADestructionBlock::SetBonuses(TArray<TSubclassOf<ABonusActor>> bonuses)
+{
+	if (bonus)
+		bonus->SetBonuses(bonuses);
+}
+
+void ADestructionBlock::SetMaterialByHits()
+{
+	if (materials.IsValidIndex(hitsCount))
+		mesh->SetMaterial(0, materials[hitsCount]);
+}

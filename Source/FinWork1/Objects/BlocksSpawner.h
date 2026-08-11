@@ -7,6 +7,7 @@
 #include "BlocksSpawner.generated.h"
 
 class ADestructionBlock;
+class ABonusActor;
 
 UCLASS()
 class FINWORK1_API ABlocksSpawner : public AActor
@@ -19,6 +20,8 @@ public:
 
 private:
 	TSubclassOf<ADestructionBlock> actorClassToSpawn = nullptr;
+	TArray<UMaterial*> materialsForBlock;
+	TArray<TSubclassOf<ABonusActor>> bonusesForBlock;
 
 	uint8 distance = 96;
 	int8 x = 0, y = 0;
@@ -35,6 +38,10 @@ public:
 	void SetCountOfBlocks(int32 newX, int32 newY);
 	UFUNCTION(BlueprintCallable, Category = "Settings")
 	void SetDistanceBetweenBlocks(int32 newDistance);
+	UFUNCTION(BlueprintCallable, Category = "Settings")
+	void SetMaterials(TArray<UMaterial*> newMaterials);
+	UFUNCTION(BlueprintCallable, Category = "Settings")
+	void SetBonuses(TArray<TSubclassOf<ABonusActor>> bonuses);
 
 	UFUNCTION(BlueprintCallable)
 	void SpawnBlocks(int32 lifes = 2);

@@ -8,6 +8,7 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/BoxComponent.h"
+#include "MyPlayerController.h"
 
 ACarriage::ACarriage()
 {
@@ -34,6 +35,7 @@ void ACarriage::BeginPlay()
 {
 	Super::BeginPlay();
 
+	UpdateRestrictions();
 	SpawnBall();
 }
 
@@ -57,10 +59,29 @@ void ACarriage::MovementTick()
 	{
 		float newX = GetActorLocation().X + axis * speed;
 
-		if (wallLeft && wallRight)
-			if(newX >= wallLeft->GetActorLocation().X && newX <= wallRight->GetActorLocation().X)
-				SetActorLocation(FVector(newX, GetActorLocation().Y, GetActorLocation().Z));
+		if (newX >= leftLimit && newX <= rightLimit)
+			SetActorLocation(FVector(newX, GetActorLocation().Y, GetActorLocation().Z));
 	}
+}
+
+float ACarriage::GetHalfWidth()
+{
+	if (collisionComponent)
+	{
+		FVector BoxExtent = collisionComponent->GetScaledBoxExtent();
+		return BoxExtent.X;
+	}
+	return 0.0f;
+}
+
+void ACarriage::UpdateRestrictions()
+{
+	if (!(wallLeft && wallRight))
+		return;
+
+	halfWidth = GetHalfWidth();
+	leftLimit = wallLeft->GetActorLocation().X + halfWidth + 20.f;
+	rightLimit = wallRight->GetActorLocation().X - halfWidth - 20.f;
 }
 
 void ACarriage::SpawnBall()
@@ -73,13 +94,24 @@ void ACarriage::SpawnBall()
 	FActorSpawnParameters spawnParams;
 	spawnParams.Owner = this;
 
-	currentBall = GetWorld()->SpawnActor<ABall>(ballClass, spawnLocation, spawnRotation, spawnParams);
+	ABall* ballToSpawn = GetWorld()->SpawnActor<ABall>(ballClass, spawnLocation, spawnRotation, spawnParams);
 	
-	if (currentBall)
-		currentBall->SetPlayerPawn(this);
+	if (ballToSpawn)
+	{
+		ballToSpawn->SetPlayerPawn(this);
+		allBalls.Add(ballToSpawn);
+	}
 
 	if (AMyPlayerState* playerState = Cast<AMyPlayerState>(GetPlayerState()))
 		playerState->IncrementBallsCount();
+}
+
+void ACarriage::RemoveBall(ABall* ballToRemove)
+{
+	if (ballToRemove && allBalls.Contains(ballToRemove))
+	{
+		allBalls.Remove(ballToRemove);
+	}
 }
 
 void ACarriage::IncreaseCarriageScale(float time)
@@ -88,6 +120,7 @@ void ACarriage::IncreaseCarriageScale(float time)
 	{
 		GetWorld()->GetTimerManager().SetTimer(scaleIncreaseTimer, this, &ACarriage::DecreaseCarriageScale, time, false);
 		SetActorScale3D(FVector(baseScale.X * 1.5f, baseScale.Y, baseScale.Z));
+		UpdateRestrictions();
 	}
 }
 
@@ -97,7 +130,32 @@ void ACarriage::DecreaseCarriageScale()
 	{
 		GetWorld()->GetTimerManager().ClearTimer(scaleIncreaseTimer);
 		SetActorScale3D(baseScale);
+		UpdateRestrictions();
 	}
+}
+
+void ACarriage::ApplySpeedDownBonus()
+{
+	for (int8 i = 0; i < allBalls.Num(); i++)
+	{
+		allBalls[i]->DecreaseSpeed();
+	}
+}
+
+void ACarriage::ApplyFireBallBonus(UMaterialInterface* newMaterial, float time)
+{
+	for (int8 i = 0; i < 2; i++)
+	{
+		if (allBalls.IsValidIndex(i))
+			allBalls[i]->FireballBonus(newMaterial, time);
+	}
+}
+
+void ACarriage::CaughtBonus(FName bonus)
+{
+	AMyPlayerController* controller = GetController<AMyPlayerController>();
+	if (controller)
+		controller->CaughtBonus(bonus);
 }
 
 void ACarriage::ChangeAxis(float value)

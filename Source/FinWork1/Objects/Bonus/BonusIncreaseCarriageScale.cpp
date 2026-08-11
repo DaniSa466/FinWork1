@@ -5,6 +5,7 @@
 
 void ABonusIncreaseCarriageScale::ApplyBonus(ACarriage* playerCarriage)
 {
+	bonusName = "Increase Scale Bonus";
 	if (playerCarriage)
 	{
 		playerCarriage->IncreaseCarriageScale(increaseTime);

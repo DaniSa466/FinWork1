@@ -19,6 +19,9 @@ private:
 	FTimerHandle scaleIncreaseTimer;
 	FVector baseScale;
 
+	float halfWidth;
+	float leftLimit, rightLimit;
+
 protected:
 	virtual void BeginPlay() override;
 
@@ -43,7 +46,7 @@ protected:
 	TSubclassOf<ABall> ballClass = nullptr;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ball")
-	ABall* currentBall = nullptr;
+	TArray<ABall*> allBalls;
 
 public:	
 	// Called every frame
@@ -57,13 +60,20 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	void SpawnBall();
+	void RemoveBall(ABall* ballToRemove);
 
 	void IncreaseCarriageScale(float time);
 	void DecreaseCarriageScale();
 
-private:
+	void ApplySpeedDownBonus();
+	void ApplyFireBallBonus(UMaterialInterface* newMaterial, float time);
 
+	void CaughtBonus(FName bonus);
+
+private:
 	void MovementTick();
+	float GetHalfWidth();
+	void UpdateRestrictions();
 
 protected:
 	void ChangeAxis(float value);

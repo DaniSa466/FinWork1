@@ -77,6 +77,7 @@ void ABonusActor::OnOverlapWithKillZone(UPrimitiveComponent* OverlappedComponent
 
 void ABonusActor::ApplyBonus(ACarriage* playerCarriage)
 {
+	playerCarriage->CaughtBonus(bonusName);
 	ApplyBonus_BP(playerCarriage);
 }
 

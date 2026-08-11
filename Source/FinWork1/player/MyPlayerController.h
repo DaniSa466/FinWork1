@@ -16,5 +16,7 @@ public:
 	virtual void BeginPlay() override;
 
 	UFUNCTION(BlueprintImplementableEvent)
-	void LevelCompleted();
+	void LevelCompleted(bool isSuccess);
+	UFUNCTION(BlueprintImplementableEvent)
+	void CaughtBonus(FName bonus);
 };

@@ -3,6 +3,7 @@
 
 #include "BlocksSpawner.h"
 #include "DestructionBlock.h"
+#include "FinWork1/Objects/Bonus/BonusActor.h"
 
 // Sets default values
 ABlocksSpawner::ABlocksSpawner()
@@ -42,6 +43,16 @@ void ABlocksSpawner::SetDistanceBetweenBlocks(int32 newDistance)
 		UE_LOG(LogTemp, Warning, TEXT("ABlocksSpawner::SetDistanceBetweenBlocks -- unable to convert types"));
 }
 
+void ABlocksSpawner::SetMaterials(TArray<UMaterial*> newMaterials)
+{
+	materialsForBlock = newMaterials;
+}
+
+void ABlocksSpawner::SetBonuses(TArray<TSubclassOf<ABonusActor>> bonuses)
+{
+	bonusesForBlock = bonuses;
+}
+
 void ABlocksSpawner::SpawnBlocks(int32 lifes)
 {
 	if (!castIsOk)
@@ -76,7 +87,13 @@ void ABlocksSpawner::SpawnBlocks(int32 lifes)
 			{
 				blockToSpawn = GetWorld()->SpawnActor<ADestructionBlock>(actorClassToSpawn, 
 					spawnLocation, spawnRotation, spawnParams);	
-				blockToSpawn->SetLifes(lifes);
+				if (blockToSpawn)
+				{
+					blockToSpawn->SetMaterials(materialsForBlock);
+					blockToSpawn->SetBonuses(bonusesForBlock);
+					blockToSpawn->SetLifes(lifes);
+					blockToSpawn->SetMaterialByHits();
+				}
 			}
 		}
 	}

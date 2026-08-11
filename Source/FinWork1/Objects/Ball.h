@@ -20,15 +20,25 @@ private:
 	APawn* playerPawn = nullptr;
 
 	FVector deltaLocation = FVector::ZeroVector;
+	int8 hits = 0;
+	float speed;
+	bool playerIsCarriage = false;
+	bool isFireball = false;
+
+	FTimerHandle fireballTimer;
 
 	FHitResult hitResult;
+
+	void DisableFireball();
 protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	UStaticMeshComponent* BallMesh = nullptr;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UMaterialInterface* baseMaterial = nullptr;
 
-	UPROPERTY(BlueprintReadWrite)
-	float speed = 500.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	float initSpeed = 500.f;
 	UPROPERTY(BlueprintReadWrite)
 	FVector direction;
 
@@ -43,6 +53,11 @@ protected:
 public:	
 	virtual void Tick(float deltaSeconds) override;
 
+	bool GetIsFireball() { return isFireball; }
+
 	APawn* GetPlayerPawn();
 	void SetPlayerPawn(APawn* pawn);
+
+	void DecreaseSpeed();
+	void FireballBonus(UMaterialInterface* newMaterial, float time);
 };

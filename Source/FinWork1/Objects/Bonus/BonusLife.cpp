@@ -4,6 +4,7 @@
 
 void ABonusLife::ApplyBonus(ACarriage* playerCarriage)
 {
+	bonusName = "Bonus Life";
 	if (playerCarriage)
 	{
 		AMyPlayerState* playerState = Cast<AMyPlayerState>(playerCarriage->GetPlayerState());

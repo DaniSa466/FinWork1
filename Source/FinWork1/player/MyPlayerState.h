@@ -20,6 +20,9 @@ public:
 	UPROPERTY(BlueprintAssignable, EditAnywhere, BlueprintReadWrite, Category = "Stats")
 	FOnScoreChange OnScoreChange;
 
+private:
+
+
 protected:
 	int8 lifes = 3;
 	int8 ballsCount = 0;
@@ -30,4 +33,7 @@ public:
 	void IncrementBallsCount();
 	void IncrementScore();
 	void IncrementLifes();
+
+	UFUNCTION(BlueprintCallable)
+	int32 GetLifes() { return lifes; }
 };

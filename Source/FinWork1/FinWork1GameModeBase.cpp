@@ -48,7 +48,7 @@ void AFinWork1GameModeBase::CheckIfNoBlocks(ADestructionBlock* blockToRemove)
 			if (!controller)
 				return;
 
-			controller->LevelCompleted();
+			controller->LevelCompleted(true);
 		}
 	}
 

@@ -8,6 +8,7 @@
 
 class ABall;
 class UFloatingPawnMovement;
+class UBoxComponent;
 
 UCLASS()
 class FINWORK1_API AMenuCarriage : public APawn
@@ -22,12 +23,24 @@ private:
 
 	void SpawnBall();
 	void MoveToTarget(float deltaTime);
+	float GetHalfWidht() const;
 
 protected:
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
+	UBoxComponent* collisionComponent;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
+	UStaticMeshComponent* meshComponent;
+
 	UPROPERTY(EditInstanceOnly, BlueprintReadWrite, Category = "Ball")
 	TSubclassOf<ABall> ballClass = nullptr;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	UFloatingPawnMovement* movementComponent;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Settings")
+	AActor* wallLeft = nullptr;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Settings")
+	AActor* wallRight = nullptr;
 
 	virtual void BeginPlay() override;
 

@@ -27,9 +27,11 @@ protected:
 	UStaticMeshComponent* mesh = nullptr;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Settings")
-	float fallSpeed = 10.f;
+	float fallSpeed = 5.f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Bonus")
 	float lifeTime = 5.0f;
+
+	FName bonusName;
 
 	FTimerHandle destroyTimerHandle;
 

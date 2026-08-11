@@ -3,6 +3,7 @@
 
 void ABonusBall::ApplyBonus(ACarriage* playerCarriage)
 {
+	bonusName = "Bonus Ball";
 	if (playerCarriage)
 	{
 		playerCarriage->SpawnBall();

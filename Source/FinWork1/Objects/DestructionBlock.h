@@ -8,6 +8,7 @@
 #include "DestructionBlock.generated.h"
 
 class UBonusComponent;
+class ABonusActor;
 
 UCLASS()
 class FINWORK1_API ADestructionBlock : public AActor
@@ -22,8 +23,6 @@ private:
 	int8 lifes = 2;
 	int8 hitsCount = 0;
 
-	void SetMaterialByHits();
-
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
@@ -31,7 +30,7 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	UStaticMeshComponent* mesh = nullptr;
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TArray<UMaterial*> materials;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Camera, meta = (AllowPrivateAccess = "true"))
@@ -47,5 +46,10 @@ protected:
 public:	
 	UFUNCTION(BlueprintCallable)
 	void SetLifes(int32 lifesToSet);
+	UFUNCTION(BlueprintCallable)
+	void SetMaterials(TArray<UMaterial*> newMaterials);
+	UFUNCTION(BlueprintCallable)
+	void SetBonuses(TArray<TSubclassOf<ABonusActor>> bonuses);
 
+	void SetMaterialByHits();
 };
